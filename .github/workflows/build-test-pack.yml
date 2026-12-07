@@ -1,0 +1,63 @@
+# Builds, format-checks and tests the package on every push and pull request to main.
+# A manual run (workflow_dispatch) also packs the package and uploads the .nupkg as a build artifact:
+# this workflow never publishes to NuGet.
+name: Build, test and pack
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOLUTION_PATH: src/AF.Umbraco.Cloudflare.R2.Media.Storage.sln
+  PROJECT_PATH: src/AF.Umbraco.Cloudflare.R2.Media.Storage/AF.Umbraco.Cloudflare.R2.Media.Storage.csproj
+  TEST_PROJECT_PATH: src/AF.Umbraco.Cloudflare.R2.Media.Storage.Tests/AF.Umbraco.Cloudflare.R2.Media.Storage.Tests.csproj
+  PACKAGE_OUTPUT_DIRECTORY: output
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      # The package and its tests target net9.0 and net10.0: both runtimes are required to run every test.
+      - name: Setup .NET
+        uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore $TEST_PROJECT_PATH
+
+      # Fails when any project of the solution (package, tests and hosts) does not match the code style.
+      # The command restores the solution on its own before loading the workspace.
+      - name: Verify formatting
+        run: dotnet format $SOLUTION_PATH --verify-no-changes
+
+      - name: Build
+        run: dotnet build $PROJECT_PATH -c Release --no-restore /p:GeneratePackageOnBuild=false
+
+      - name: Test
+        run: dotnet test $TEST_PROJECT_PATH -c Release --no-restore /p:GeneratePackageOnBuild=false
+
+      - name: Pack (manual only, version from csproj)
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: dotnet pack $PROJECT_PATH -c Release --no-build -o $PACKAGE_OUTPUT_DIRECTORY
+
+      - name: Upload package artifact
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: nupkg
+          path: output/*.nupkg

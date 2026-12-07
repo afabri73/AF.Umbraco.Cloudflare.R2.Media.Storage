@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidImageFileMessage" xml:space="preserve">
+    <value>Le fichier sélectionné '{0}' ne peut pas être enregistré, car ce n'est pas une image valide. Un aperçu peut tout de même s'afficher, car il est généré localement par votre navigateur.</value>
+  </data>
+  <data name="UploadToR2FailedMessage" xml:space="preserve">
+    <value>Impossible d'enregistrer '{0}' pour le moment. Veuillez réessayer dans un instant.</value>
+  </data>
+  <data name="DeleteFromR2FailedMessage" xml:space="preserve">
+    <value>Impossible de supprimer '{0}' pour le moment. Veuillez réessayer dans un instant.</value>
+  </data>
+  <data name="CacheToR2FailedMessage" xml:space="preserve">
+    <value>Impossible de terminer le traitement de '{0}' pour le moment. Veuillez réessayer dans un instant.</value>
+  </data>
+  <data name="FileValidationErrorTitle" xml:space="preserve">
+    <value>Fichier non valide</value>
+  </data>
+  <data name="StorageOperationFailedTitle" xml:space="preserve">
+    <value>Opération non terminée</value>
+  </data>
+</root>

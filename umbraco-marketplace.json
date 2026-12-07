@@ -1,0 +1,56 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "AuthorDetails": {
+    "Name": "Adriano Fabri",
+    "Description": "A full stack developer with a particular focus on .NET, Angular and NodeJS development.",
+    "Url": "https://www.linkedin.com/in/fabriadriano/",
+    "ImageUrl": "https://avatars.githubusercontent.com/u/6714121?s=400&u=154a98a8bd78a87af042628f2c6b0ef1e8a9d0ea&v=4"
+  },
+  "Category": "Developer Tools",
+  "Description": "Cloudflare R2 media storage for Umbraco 15-18 on .NET 9 and .NET 10 (Umbraco 17 and 18 require .NET 10). Provides an R2-backed IFileSystem through the R2 S3-compatible API with streaming and multipart uploads, media delivery through the Umbraco media path with conditional and range requests, and R2 caching for ImageSharp transforms. Supports configurable media and cache prefixes, localized upload validation, background cache-retention cleanup (enabled by default), startup connectivity checks, and opt-in smoke endpoints for development. Auto-composed; no Program.cs changes required.",
+  "DocumentationUrl": "https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/blob/main/docs/README.md",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "LicensesUrl": "https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/blob/main/LICENSE",
+  "IssueTrackerUrl": "https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/issues",
+  "PackageType": "Package",
+  "PackageUrl": "https://www.nuget.org/packages/AF.Umbraco.Cloudflare.R2.Media.Storage/",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/main/assets/Cloudflare-R2-01.png",
+      "Caption": "Cloudflare R2 bucket with one object key prefix for each Umbraco compatibility host"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/main/assets/Cloudflare-R2-02.png",
+      "Caption": "Separate media and cache prefixes configured for the Umbraco 18 host"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/main/assets/Cloudflare-R2-03.png",
+      "Caption": "Media folders created by Umbraco under the media prefix"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/main/assets/Cloudflare-R2-04.png",
+      "Caption": "Media file uploaded through Umbraco and stored as an R2 object"
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/main/assets/Cloudflare-R2-05.png",
+      "Caption": "R2 object details for a media file uploaded through Umbraco"
+    }
+  ],
+  "Tags": [
+    "Media",
+    "Cloudflare",
+    "R2",
+    "FileSystemProvider",
+    "Images",
+    "Storage",
+    "Umbraco 15",
+    "Umbraco 16",
+    "Umbraco 17",
+    "Umbraco 18",
+    ".NET 9",
+    ".NET 10"
+  ],
+  "Title": "AF Umbraco Cloudflare R2 Media Storage"
+}

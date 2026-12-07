@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Umbraco.Cms._16.x</RootNamespace>
+    <CompressionEnabled>false</CompressionEnabled>
+    <CopyRazorGenerateFilesToPublishDirectory>true</CopyRazorGenerateFilesToPublishDirectory>
+    <RazorCompileOnBuild>false</RazorCompileOnBuild>
+    <RazorCompileOnPublish>false</RazorCompileOnPublish>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms" Version="16.5.1" />
+    <PackageReference Include="Microsoft.ICU.ICU4C.Runtime" Version="72.1.0.3" />
+
+    <RuntimeHostConfigurationOption Include="System.Globalization.AppLocalIcu" Value="72.1.0.3" Condition="$(RuntimeIdentifier.StartsWith('linux')) or $(RuntimeIdentifier.StartsWith('win')) or ('$(RuntimeIdentifier)' == '' and !$([MSBuild]::IsOSPlatform('osx')))" />
+
+    <Content Remove="wwwroot/umbraco/backoffice/packages/core/resources/index.js" />
+  </ItemGroup>
+
+  <!--
+    Umbraco.Cms.Targets copies the JSON schema files and rewrites appsettings-schema.json in the project folder
+    before every inner build. With several target frameworks the inner builds run in parallel and race on that
+    file (MSB4018, file in use), so the schema items are removed from every inner build except one: with no
+    schema items both Umbraco targets become no-ops for that target framework.
+  -->
+  <PropertyGroup>
+    <UmbracoJsonSchemaTargetFramework>net10.0</UmbracoJsonSchemaTargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' != '' and '$(TargetFramework)' != '$(UmbracoJsonSchemaTargetFramework)'">
+    <UmbracoJsonSchemaReferences Remove="@(UmbracoJsonSchemaReferences)" />
+    <UmbracoJsonSchemaFiles Remove="@(UmbracoJsonSchemaFiles)" />
+    <UmbracoPackageSchemaFiles Remove="@(UmbracoPackageSchemaFiles)" />
+  </ItemGroup>
+</Project>

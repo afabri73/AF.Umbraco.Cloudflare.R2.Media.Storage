@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Title>AF Umbraco Cloudflare R2 Media Storage</Title>
+    <Authors>Adriano Fabri</Authors>
+    <Version>1.0.0</Version>
+    <Copyright>©2026 Adriano Fabri</Copyright>
+    <Description>Cloudflare R2 media storage provider for Umbraco 15/16/17/18 (.NET 9/10; Umbraco 17 and 18 require .NET 10). Uses the AWS SDK for .NET against the R2 S3-compatible endpoint (https://&lt;accountid&gt;.r2.cloudflarestorage.com). Includes R2-backed IFileSystem integration with streaming and multipart uploads, media delivery through the Umbraco media path with conditional and range requests, ImageSharp provider/cache stored in R2, localized upload validation, configurable media/cache key prefixes, background cache-retention cleanup (enabled by default) and a startup connectivity check. No Program.cs changes required (auto-composed). Optional package-hosted smoke endpoints are available in the Development environment when AF_SMOKE_TESTS=1. Cached images replicate the corresponding media folder hierarchy under the cache prefix. Security note: this package does not introduce known Umbraco platform advisories; users should run patched Umbraco releases.</Description>
+    <PackageId>AF.Umbraco.Cloudflare.R2.Media.Storage</PackageId>
+    <PackageTags>umbraco;cloudflare;r2;s3-compatible;media;filesystemprovider;images;storage;umbraco15;umbraco16;umbraco17;umbraco18;dotnet9;dotnet10;umbraco-marketplace</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage</RepositoryUrl>
+    <RepositoryType>Git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>1.0.0: Initial release of the Cloudflare R2 media storage provider for Umbraco 15-18 on .NET 9 and .NET 10. Release notes: https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/releases/tag/v1.0.0. Changelog: https://github.com/afabri73/AF.Umbraco.Cloudflare.R2.Media.Storage/blob/main/docs/CHANGELOG.md</PackageReleaseNotes>
+    <PackageIcon>Logo.jpg</PackageIcon>
+    <TargetFrameworks>net9.0;net10.0</TargetFrameworks>
+    <PackageVersion>1.0.0</PackageVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Advisories reported by NuGet for the lowest supported Umbraco versions describe the host's dependency choice,
+         not a defect of this package, so they stay warnings. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="..\..\brand\Logo.jpg" Pack="true" PackagePath="\" Link="Logo.jpg" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="4.0.104.12" />
+    <PackageReference Include="SixLabors.ImageSharp.Web.Providers.AWS" Version="3.2.0" />
+    <PackageReference Include="Umbraco.Cms.Imaging.ImageSharp" Version="[15.0.0,19.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[15.0.0,19.0.0)" />
+  </ItemGroup>
+</Project>

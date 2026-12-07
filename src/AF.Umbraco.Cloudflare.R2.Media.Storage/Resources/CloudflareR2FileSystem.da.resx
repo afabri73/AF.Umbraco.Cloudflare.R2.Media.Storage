@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="InvalidImageFileMessage" xml:space="preserve">
+    <value>Den valgte fil '{0}' kan ikke gemmes, fordi den ikke er et gyldigt billede. Du kan stadig se en forhåndsvisning, fordi den oprettes lokalt af din browser.</value>
+  </data>
+  <data name="UploadToR2FailedMessage" xml:space="preserve">
+    <value>Vi kunne ikke gemme '{0}' lige nu. Prøv igen om et øjeblik.</value>
+  </data>
+  <data name="DeleteFromR2FailedMessage" xml:space="preserve">
+    <value>Vi kunne ikke slette '{0}' lige nu. Prøv igen om et øjeblik.</value>
+  </data>
+  <data name="CacheToR2FailedMessage" xml:space="preserve">
+    <value>Vi kunne ikke fuldføre behandlingen af '{0}' lige nu. Prøv igen om et øjeblik.</value>
+  </data>
+  <data name="FileValidationErrorTitle" xml:space="preserve">
+    <value>Ugyldig fil</value>
+  </data>
+  <data name="StorageOperationFailedTitle" xml:space="preserve">
+    <value>Handlingen blev ikke fuldført</value>
+  </data>
+</root>
